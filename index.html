@@ -1,396 +1,386 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SUGIRA | Portail Système Réseau</title>
-  <meta name="description" content="Portail central des ressources en administration système, réseau, sécurité, cloud hybride et DevOps.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <style>
-    :root{--bg:#080812;--panel:#0d0d1e;--panel2:#12122a;--line:rgba(74,242,200,.18);--line2:rgba(74,242,200,.42);--text:#eef4ff;--muted:#9aa8ba;--accent:#4af2c8;--accent2:#a855f7;--accent3:#ec4899;--shadow:0 28px 70px rgba(0,0,0,.34);--r1:30px;--r2:22px}
-    *{box-sizing:border-box;margin:0;padding:0} html{scroll-behavior:smooth}
-    body{font-family:"Manrope","Segoe UI",sans-serif;color:var(--text);background:radial-gradient(circle at top left,rgba(74,242,200,.14),transparent 26%),radial-gradient(circle at top right,rgba(168,85,247,.10),transparent 24%),linear-gradient(155deg,#080812 0%,#0b0b18 46%,#080812 100%)}
-    a{color:inherit;text-decoration:none} button{font:inherit}
-    .page{width:min(1560px,calc(100vw - 28px));margin:14px auto 24px;display:grid;gap:18px}
-    .glass{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:var(--r1);background:linear-gradient(180deg,rgba(13,13,30,.95),rgba(11,11,24,.96));box-shadow:var(--shadow)}
-    .glass:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(120deg,rgba(74,242,200,.10),transparent 38%),linear-gradient(320deg,rgba(168,85,247,.08),transparent 36%)}
-    .glass>*{position:relative;z-index:1}
-    .topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px 16px;border-radius:999px;background:rgba(8,8,18,.5);backdrop-filter:blur(14px)}
-    .brand{display:flex;align-items:center;gap:12px}
-    .mark{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-family:"IBM Plex Mono",monospace;font-weight:700;color:#c8d5e0;background:linear-gradient(135deg,rgba(74,242,200,.18),#12122a)}
-    .brand strong{display:block;font-size:15px;letter-spacing:.08em;text-transform:uppercase}
-    .brand span{display:block;color:var(--muted);font-size:13px}
-    .toplinks{display:flex;flex-wrap:wrap;gap:10px}
-    .toplinks a{padding:10px 14px;border-radius:999px;border:1px solid var(--line);color:var(--muted);font-size:13px;transition:.2s}
-    .toplinks a:hover,.btn:hover,.tab.active,.chip.active,.resource:hover{transform:translateY(-2px);border-color:var(--line2)}
-    .hero{padding:34px 34px 28px}
-    .eyebrow{margin:0 0 14px;color:var(--accent);font-size:13px;font-weight:800;letter-spacing:.24em;text-transform:uppercase}
-    h1{max-width:1040px;font-size:clamp(42px,6vw,88px);line-height:.97;letter-spacing:-.05em}
-    .hero-grid{margin-top:28px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(390px,.8fr);gap:18px}
-    .lead{margin-top:18px;max-width:920px;font-size:20px;line-height:1.75;color:var(--muted)}
-    .actions,.tabs,.chips,.cards,.sidecards,.signals,.signatures{display:flex;gap:12px;flex-wrap:wrap}
-    .actions{margin-top:28px}
-    .btn,.tab,.chip{padding:13px 18px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--text);font-weight:700;cursor:pointer;transition:.2s}
-    .btn.primary,.tab.active{color:#c8d5e0;border-color:transparent;background:linear-gradient(135deg,rgba(74,242,200,.18),#12122a)}
-    .stats{margin-top:28px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-    .stat,.panel,.highlight,.resource{padding:22px;border-radius:var(--r2);border:1px solid var(--line);background:rgba(255,255,255,.03)}
-    .stat .v{font-size:30px;font-weight:800;letter-spacing:-.04em}.stat .l{margin-top:8px;color:var(--muted);font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
-    .sidecards{display:grid}
-    .highlight h2,.panel h2,.section h2{font-size:22px;letter-spacing:-.04em}
-    .highlight p,.panel p,.section p{margin-top:12px;color:var(--muted);line-height:1.8}
-    .signal{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.03)}
-    .dot{width:12px;height:12px;margin-top:6px;border-radius:999px;background:linear-gradient(135deg,rgba(168,85,247,.18),rgba(236,72,153,.18));box-shadow:0 0 0 6px rgba(168,85,247,.12);flex-shrink:0}
-    .signal strong,.signature strong{display:block;font-size:14px}.signal span,.signature span{display:block;margin-top:4px;color:var(--muted);font-size:13px;line-height:1.6}
-    .hero-identity{display:grid;gap:16px}
-    .portrait-card{padding:18px;border-radius:var(--r2);border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02))}
-    .portrait-wrap{position:relative;overflow:hidden;border-radius:26px;aspect-ratio:1/1.05;background:radial-gradient(circle at top,rgba(74,242,200,.2),transparent 34%),linear-gradient(180deg,#12122a,#0b0b18)}
-    .portrait-wrap:after{content:"";position:absolute;inset:auto 22px 18px 22px;height:68px;border-radius:999px;background:radial-gradient(circle,rgba(74,242,200,.34),transparent 68%);filter:blur(16px)}
-    .portrait-wrap img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.02)}
-    .portrait-caption{margin-top:16px;color:var(--muted);font-size:14px;line-height:1.8}
-    .mini-proof{display:grid;gap:12px}
-    .mini-proof .signature{background:rgba(255,255,255,.04)}
-    .section{display:grid;gap:14px}
-    .section-head{display:grid;gap:10px}
-    .domains{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-    .domain{display:block;padding:20px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(180deg,rgba(13,13,30,.92),rgba(11,11,24,.96));box-shadow:var(--shadow);transition:.24s}
-    .domain:hover{transform:translateY(-2px);border-color:var(--line2)}
-    .domain .tag{display:inline-flex;padding:8px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
-    .domain h3{margin-top:14px;font-size:22px;letter-spacing:-.03em}.domain p{margin-top:10px;color:var(--muted);font-size:14px;line-height:1.75}
-    .featured-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.audience-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-    .featured,.audience{padding:22px;border-radius:var(--r2);border:1px solid var(--line);background:linear-gradient(180deg,rgba(13,13,30,.92),rgba(11,11,24,.96));box-shadow:var(--shadow)}
-    a.featured{display:block;transition:.24s}
-    a.featured:hover{transform:translateY(-2px);border-color:var(--line2)}
-    a.audience{display:block;transition:.24s}
-    a.audience:hover{transform:translateY(-2px);border-color:var(--line2)}
-    .featured .cat,.audience .cat{margin-bottom:14px}
-    .featured h3,.audience h3{font-size:22px;letter-spacing:-.04em;line-height:1.15}
-    .featured p,.audience p{margin-top:12px;color:var(--muted);line-height:1.85}
-    .featured .tech,.audience .tech{margin-top:18px}
-    .featured .cta{display:inline-flex;margin-top:18px}
-    .workspace{display:grid;grid-template-columns:320px minmax(0,1fr);gap:18px}
-    .sidebar{display:grid;gap:18px;position:sticky;top:14px}
-    .signature{padding:12px 14px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
-    .searchpanel{display:grid;gap:18px}
-    .searchbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px}
-    .search{padding:15px 18px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.03);color:var(--text);font:inherit;font-size:15px}
-    .search::placeholder{color:var(--muted)}
-    .meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:var(--muted);font-size:14px}
-    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
-    .category-stack{display:grid;gap:18px}
-    .catalog-section{padding:24px;border-radius:28px}
-    .catalog-header{display:grid;gap:8px;margin-bottom:18px}
-    .catalog-header h3{margin:0;font-size:24px;letter-spacing:-.04em}
-    .catalog-header p{margin:0;color:var(--muted);max-width:860px}
-    .subgroup-stack{display:grid;gap:18px}
-    .subgroup{display:grid;gap:12px}
-    .subgroup-title{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-    .subgroup-title h4{margin:0;font-size:16px;letter-spacing:-.02em}
-    .subgroup-title span{color:var(--muted);font-size:13px}
-    .resource{display:block;cursor:pointer;transition:.24s}
-    .resource-top,.resource-bottom{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
-    .resource-bottom{align-items:center;margin-top:18px}
-    .icon{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,.05);border:1px solid var(--line);flex-shrink:0}
-    .cat{display:inline-flex;padding:7px 10px;border-radius:999px;border:1px solid var(--line);color:var(--accent);font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
-    .resource h3{margin-top:14px;font-size:22px;letter-spacing:-.04em;line-height:1.15}
-    .resource p{margin-top:10px;color:var(--muted);font-size:14px;line-height:1.8}
-    .tech{display:inline-flex;padding:8px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted);font-family:"IBM Plex Mono",monospace;font-size:12px}
-    .cta{color:var(--accent2);font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
-    .empty{grid-column:1/-1;padding:34px;border:1px dashed var(--line2);border-radius:26px;background:rgba(255,255,255,.03);text-align:center}
-    .empty strong{display:block;font-size:20px}.empty p{margin-top:10px;color:var(--muted);line-height:1.8}
-    .footer{padding:22px 24px;border:1px solid var(--line);border-radius:26px;background:rgba(8,8,18,.45);color:var(--muted);font-size:14px;line-height:1.8;text-align:center}
-    @media (max-width:1240px){.hero-grid,.domains,.workspace,.featured-grid,.audience-grid{grid-template-columns:1fr}.sidebar{position:relative;top:auto}}
-    @media (max-width:860px){.page{width:min(100vw - 14px,1560px)}.topbar{border-radius:26px;align-items:flex-start;flex-direction:column}.hero,.panel,.highlight,.resource{padding:20px}.stats{grid-template-columns:1fr 1fr}.searchbar{grid-template-columns:1fr}}
-  </style>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"><style id="nx-neon">
-/* palette néon : nuit #080812, cadres #0d0d1e/#12122a, turquoise #4af2c8, 8 couleurs de zones */
-:root{--nx-bg:#080812;--nx-panel:#0d0d1e;--nx-panel2:#12122a;--nx-accent:#4af2c8;--nx-violet:#a855f7;--nx-text:#eef4ff;--nx-body:#c8d5e0;--nx-muted:#8899aa;--nx-line:rgba(74,242,200,.16);
---nx-band:linear-gradient(90deg,#ef4444,#f97316,#eab308,#22c55e,#06b6d4,#4af2c8,#a855f7,#ec4899)}
-html{background:#080812}
-body{background-color:#080812}
-body::before{content:"";position:fixed;top:0;left:0;right:0;height:3px;background:var(--nx-band);z-index:2147483000;pointer-events:none}
-h1,h2{font-family:"Orbitron","JetBrains Mono",ui-monospace,monospace!important;letter-spacing:.02em!important}
-h1{text-shadow:0 0 18px rgba(74,242,200,.25);font-size:clamp(28px,3.4vw,50px)!important;line-height:1.15!important}
-h2{line-height:1.3!important}
-code,pre,kbd,samp{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace!important}
-::selection{background:rgba(74,242,200,.28);color:#fff}
-::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-track{background:#080812}::-webkit-scrollbar-thumb{background:#12122a;border:1px solid rgba(74,242,200,.25);border-radius:8px}
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sugira Yannick · Portail</title>
+<meta name="description" content="Cours, projets et outils en administration systèmes, réseaux et sécurité, publiés par Sugira Yannick.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f6fa;--bg2:#fff;--bg3:#eceef5;--ink:#0d0d1e;--ink2:#12122a;--tx:#2b3544;--tx2:#5c6878;--tx3:#8892a2;
+  --ln:rgba(13,13,30,.10);--ln2:rgba(13,13,30,.22);--p:#4af2c8;--pd:#0b8f72;
+  --sys:#22c55e;--net:#06b6d4;--sec:#ef4444;--cld:#a855f7;--fdn:#ec4899;--mth:#eab308;--obs:#f97316;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:500 18px/1.6 Rajdhani,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.mono{font-family:"JetBrains Mono",monospace}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
 
+/* barre */
+.bar{position:sticky;top:0;z-index:20;background:rgba(245,246,250,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--ln)}
+.bar .wrap{display:flex;align-items:center;gap:18px;height:64px}
+.id{display:flex;align-items:center;gap:12px;text-decoration:none}
+.id img{width:38px;height:38px;border-radius:50%;object-fit:cover;border:2px solid var(--ink)}
+.id b{display:block;font:800 14px/1 Orbitron,sans-serif;letter-spacing:1px;color:var(--ink)}
+.id small{display:block;font:400 10px/1.4 "JetBrains Mono",monospace;color:var(--tx3);margin-top:3px}
+.bar nav{margin-left:auto;display:flex;gap:4px}
+.bar nav a{text-decoration:none;font:600 15px/1 Rajdhani,sans-serif;color:var(--tx2);padding:9px 12px;border-radius:4px}
+.bar nav a:hover{color:var(--ink);background:var(--bg3)}
+.bar nav a.out{color:var(--ink);border:1.5px solid var(--ink)}
+.bar nav a.out:hover{background:var(--ink);color:var(--p)}
+
+/* en-tête */
+.head{padding:56px 0 28px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:end}
+.kick{font:500 11px/1 "JetBrains Mono",monospace;letter-spacing:2px;text-transform:uppercase;color:var(--tx3)}
+.kick i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--sys);margin-right:8px;vertical-align:1px;box-shadow:0 0 0 3px rgba(34,197,94,.18)}
+h1{margin:16px 0 14px;font:900 clamp(32px,5vw,56px)/1.02 Orbitron,sans-serif;color:var(--ink);letter-spacing:-.5px}
+h1 span{color:transparent;-webkit-text-stroke:1.5px var(--ink)}
+.lead{max-width:640px;margin:0;font-size:20px;color:var(--tx)}
+.lead b{color:var(--ink)}
+.count{display:grid;grid-template-columns:repeat(3,auto);gap:0;border:1.5px solid var(--ink);border-radius:6px;overflow:hidden;background:var(--bg2)}
+.count div{padding:14px 22px;border-right:1px solid var(--ln)}
+.count div:last-child{border-right:0}
+.count b{display:block;font:800 30px/1 Orbitron,sans-serif;color:var(--ink)}
+.count small{font:400 10px/1 "JetBrains Mono",monospace;letter-spacing:1.5px;text-transform:uppercase;color:var(--tx3)}
+
+/* sections */
+section{padding:44px 0}
+.sh{display:flex;align-items:baseline;gap:16px;margin-bottom:22px;border-bottom:1.5px solid var(--ink);padding-bottom:12px}
+.sh .no{font:700 12px/1 "JetBrains Mono",monospace;color:var(--bg2);background:var(--ink);padding:5px 8px;border-radius:3px}
+.sh h2{margin:0;font:800 22px/1 Orbitron,sans-serif;color:var(--ink);letter-spacing:.5px}
+.sh p{margin:0 0 0 auto;font:400 12px/1.4 "JetBrains Mono",monospace;color:var(--tx3);text-align:right}
+
+/* plan */
+.plan{background:var(--bg2);border:1px solid var(--ln);border-radius:10px;padding:18px 18px 10px;position:relative;overflow:hidden}
+.plan::before{content:"";position:absolute;inset:0;background-image:radial-gradient(var(--ln) 1px,transparent 1px);background-size:20px 20px;opacity:.55;pointer-events:none}
+.plan svg{display:block;width:100%;height:auto;position:relative}
+.plan .ln{fill:none;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+.plan .st circle{fill:#fff;stroke:var(--ink);stroke-width:3.5;transition:r .15s}
+.plan .st.x circle{stroke-width:4.5}
+.plan .st text{font:700 15px Rajdhani,sans-serif;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+.plan .st text.s{font:500 10.5px "JetBrains Mono",monospace;fill:var(--tx3)}
+.plan a.st{cursor:pointer}
+.plan a.st:hover circle{r:13;fill:var(--p)}
+.plan a.st:hover text{fill:#000;text-decoration:underline}
+.plan .tag text{font:800 12px Orbitron,sans-serif;fill:#fff;stroke:none}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:12px 4px 4px;position:relative}
+.legend span{display:flex;align-items:center;gap:8px;font:600 14px/1 Rajdhani,sans-serif;color:var(--tx2)}
+.legend i{width:26px;height:7px;border-radius:4px;background:var(--c)}
+.legend em{font:400 10px "JetBrains Mono",monospace;color:var(--tx3);font-style:normal}
+.planlist{display:none}
+
+/* dossiers */
+.dossiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.dos{position:relative;display:flex;flex-direction:column;text-decoration:none;background:var(--bg2);border:1.5px solid var(--ink);border-radius:4px;overflow:hidden;transition:transform .15s,box-shadow .15s}
+.dos:hover{transform:translateY(-3px);box-shadow:6px 6px 0 var(--ink)}
+.dos .tab{position:absolute;top:0;right:18px;width:34px;height:8px;background:var(--c)}
+.dos .top{padding:18px 20px 14px;background-image:linear-gradient(rgba(6,182,212,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(6,182,212,.08) 1px,transparent 1px);background-size:14px 14px;border-bottom:1px solid var(--ln2);min-height:150px}
+.dos .ref{font:700 11px/1 "JetBrains Mono",monospace;color:var(--tx3);letter-spacing:1px}
+.dos h3{margin:10px 0 8px;font:700 22px/1.15 Rajdhani,sans-serif;color:var(--ink)}
+.dos p{margin:0;font-size:16px;line-height:1.5;color:var(--tx2)}
+.dos .car{display:grid;grid-template-columns:1fr auto;font:400 10px/1.3 "JetBrains Mono",monospace;color:var(--tx3)}
+.dos .car>div{padding:9px 20px}
+.dos .car>div+div{border-left:1px solid var(--ln2);color:var(--ink);font-weight:700;display:grid;place-items:center}
+.dos .chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
+.dos .chips span{font:500 10px/1 "JetBrains Mono",monospace;color:var(--ink);background:var(--bg3);padding:4px 6px;border-radius:2px}
+.dos.big{grid-column:span 2}
+.dos.big .top{min-height:190px;background-color:#f7fbfd}
+.dos.big h3{font-size:28px}
+
+/* outils (contenu technique : rendu sombre) */
+.tools{background:#080812;color:#c8d5e0;padding:48px 0;margin:20px 0;border-top:3px solid var(--p)}
+.tools .sh{border-color:rgba(74,242,200,.35)}
+.tools .sh .no{background:var(--p);color:#080812}
+.tools .sh h2{color:#eef4ff}
+.tools .sh p{color:#8899aa}
+.tgrid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:16px}
+.tool{display:block;text-decoration:none;background:#0d0d1e;border:1px solid #1d1d3a;border-radius:8px;padding:22px;position:relative;overflow:hidden;transition:border-color .15s}
+.tool:hover{border-color:var(--c)}
+.tool::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--c)}
+.tool .k{font:500 10px/1 "JetBrains Mono",monospace;letter-spacing:2px;color:var(--c);text-transform:uppercase}
+.tool h3{margin:12px 0 8px;font:800 20px/1.2 Orbitron,sans-serif;color:#eef4ff}
+.tool p{margin:0;font-size:16px;line-height:1.5;color:#9fb0c2}
+.tool code{display:block;margin-top:16px;padding:10px 12px;background:#12122a;border-radius:4px;font:400 12px/1.5 "JetBrains Mono",monospace;color:var(--p);white-space:pre;overflow:hidden}
+.tool code i{color:#5f6f82;font-style:normal}
+
+/* index */
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.ctrl input{flex:1;min-width:220px;padding:11px 14px;border:1.5px solid var(--ln2);border-radius:4px;background:var(--bg2);font:500 16px Rajdhani,sans-serif;color:var(--ink);outline:none}
+.ctrl input:focus{border-color:var(--ink)}
+.ctrl button{all:unset;cursor:pointer;padding:9px 12px;border-radius:4px;border:1px solid var(--ln2);font:600 14px/1 Rajdhani,sans-serif;color:var(--tx2);display:flex;align-items:center;gap:7px}
+.ctrl button i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.ctrl button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+table{width:100%;border-collapse:collapse;background:var(--bg2);border:1px solid var(--ln);border-radius:6px;overflow:hidden}
+th{text-align:left;font:500 10px/1 "JetBrains Mono",monospace;letter-spacing:1.5px;text-transform:uppercase;color:var(--tx3);padding:12px 14px;border-bottom:1px solid var(--ln2);background:var(--bg3)}
+td{padding:11px 14px;border-bottom:1px solid var(--ln);font-size:16px;vertical-align:top}
+tr:last-child td{border-bottom:0}
+td a{font-weight:700;color:var(--ink);text-decoration:none}
+td a:hover{text-decoration:underline}
+td .d{display:block;font-size:14px;color:var(--tx2);font-weight:500}
+td.t{white-space:nowrap;font:500 11px/1.6 "JetBrains Mono",monospace;color:var(--tx2)}
+.pill{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.pill i{width:22px;height:6px;border-radius:3px;background:var(--c)}
+.none{padding:24px;text-align:center;color:var(--tx3);font-family:"JetBrains Mono",monospace;font-size:13px}
+
+footer{border-top:1.5px solid var(--ink);margin-top:30px;padding:24px 0 40px;font:400 12px/1.7 "JetBrains Mono",monospace;color:var(--tx3)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center}
+footer a{color:var(--tx2);text-decoration:none}
+footer a:hover{color:var(--ink)}
+footer .r{margin-left:auto}
+
+@media(max-width:980px){
+  .head{grid-template-columns:1fr}
+  .dossiers{grid-template-columns:1fr 1fr}.dos.big{grid-column:span 2}
+  .tgrid{grid-template-columns:1fr}
+  .bar nav a:not(.out){display:none}
+}
+@media(max-width:700px){
+  .wrap{padding:0 16px}
+  .dossiers{grid-template-columns:1fr}.dos.big{grid-column:auto}
+  .plan svg{display:none}.planlist{display:block}
+  .sh{flex-wrap:wrap}.sh p{margin:0;text-align:left;width:100%}
+  td.t,th.t{display:none}
+  .count div{padding:12px 14px}
+}
+.planlist .ligne{margin:0 0 16px;position:relative}
+.planlist h4{margin:0 0 6px;font:700 13px/1 Orbitron,sans-serif;color:var(--ink);display:flex;align-items:center;gap:8px}
+.planlist h4 i{width:22px;height:7px;border-radius:4px;background:var(--c)}
+.planlist ol{margin:0;padding:0 0 0 14px;list-style:none;border-left:5px solid var(--c)}
+.planlist li{padding:4px 0 4px 12px;position:relative}
+.planlist li::before{content:"";position:absolute;left:-12px;top:11px;width:9px;height:9px;border-radius:50%;background:#fff;border:2.5px solid var(--ink)}
+.planlist a{text-decoration:none;font-weight:700;color:var(--ink)}
 </style>
 </head>
 <body>
-  <div class="page">
-    <header class="topbar glass">
-      <div class="brand"><div class="mark">SYS</div><div><strong>Sugira Knowledge Hub</strong><span>Portail système, réseau, sécurité, cloud et DevOps</span></div></div>
-      <nav class="toplinks"><a href="#catalogue">Catalogue</a><a href="#featured">Projets phares</a><a href="#audiences">Publics cibles</a><a href="#positionnement">Positionnement</a></nav>
-    </header>
 
-    <section class="hero glass">
-      <p class="eyebrow">Portail principal</p>
-      <div class="hero-grid">
-        <div>
-          <h1>Une vitrine technique qui transforme des repositories GitHub en preuve de compétence, de rigueur et d'ambition.</h1>
-          <p class="lead">Ce portail met en scène un travail structuré en administration système, réseau, sécurité, cloud hybride et DevOps. Il ne s'agit pas seulement d'exposer des fichiers, mais de montrer une capacité à apprendre, construire, sécuriser, documenter et transmettre avec une vraie logique professionnelle.</p>
-          <div class="actions"><a class="btn primary" href="#catalogue">Explorer le catalogue</a><a class="btn" href="#featured">Voir les projets phares</a><button class="btn" type="button" id="openPortfolioBtn">Ouvrir le portfolio</button></div>
-          <div class="stats">
-            <div class="stat"><div class="v" id="stat-total">0</div><div class="l">Ressources</div></div>
-            <div class="stat"><div class="v" id="stat-domains">0</div><div class="l">Domaines</div></div>
-            <div class="stat"><div class="v" id="stat-tracks">0</div><div class="l">Parcours</div></div>
-            <div class="stat"><div class="v">24/7</div><div class="l">Accès web</div></div>
-          </div>
-        </div>
-        <aside class="hero-identity">
-          <div class="portrait-card glass">
-            <div class="portrait-wrap">
-              <img src="Images/Profile.png" alt="Portrait de Sugira Yannick">
-            </div>
-            <p class="portrait-caption">Je construis ce portail comme une vitrine de travail sérieuse, lisible et évolutive. Il reflète ma façon d'apprendre, de structurer les sujets techniques et de transformer mes projets en ressources utiles, consultables et professionnelles.</p>
-          </div>
-          <div class="highlight" id="positionnement">
-            <h2>L'ambition de ce portail</h2>
-            <p>Présenter un parcours cohérent en administration système et réseau à travers des contenus techniques, pédagogiques et orientés terrain, avec une exigence de clarté, de méthode et de progression continue.</p>
-            <div class="signals">
-              <div class="signal"><div class="dot"></div><div><strong>Vision d'ensemble</strong><span>Relier les fondamentaux système, réseau, sécurité, cloud et supervision dans une même logique d'infrastructure.</span></div></div>
-              <div class="signal"><div class="dot"></div><div><strong>Méthode de travail</strong><span>Documenter, organiser et rendre chaque contenu exploitable pour apprendre, réviser ou évaluer un niveau technique.</span></div></div>
-              <div class="signal"><div class="dot"></div><div><strong>Exigence de présentation</strong><span>Donner au fond technique un cadre clair, moderne et professionnel, sans perdre la lisibilité ni la substance.</span></div></div>
-            </div>
-          </div>
-          <div class="mini-proof">
-            <div class="signature"><strong>Lecture côté recrutement</strong><span>Faire apparaître rapidement un profil sérieux, impliqué et capable de produire un travail structuré, documenté et présentable.</span></div>
-            <div class="signature"><strong>Lecture côté technique</strong><span>Montrer une progression réelle, une organisation solide des contenus et une façon cohérente d'aborder les enjeux d'infrastructure.</span></div>
-          </div>
-        </aside>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="section-head"><h2>Une base organisée comme une vraie plateforme de compétence</h2><p>Le portail relie les cours, les projets terrain, la base de commandes et la vitrine professionnelle dans une expérience unique, claire et orientée usage.</p></div>
-      <div class="domains">
-        <a class="domain" href="#catalogue" data-nav-tab="all" data-nav-tech="system"><span class="tag">Système</span><h3>Administration & hardening</h3><p>Windows, Linux, Active Directory, services métiers, durcissement et exploitation quotidienne.</p></a>
-        <a class="domain" href="#catalogue" data-nav-tab="all" data-nav-tech="network"><span class="tag">Réseau</span><h3>Architecture & sécurisation</h3><p>Segmentation, services réseau, sécurité périmétrique, logique de défense et exploitation.</p></a>
-        <a class="domain" href="#catalogue" data-nav-tab="all" data-nav-tech="cloud"><span class="tag">Cloud</span><h3>Hybridation & scalabilité</h3><p>Azure, Kubernetes et scénarios hybrides qui relient les fondamentaux aux usages actuels.</p></a>
-        <a class="domain" href="#catalogue" data-nav-tab="all" data-nav-tech="devops"><span class="tag">DevOps</span><h3>Automatisation & observabilité</h3><p>CI/CD, supervision, télémétrie et amélioration continue appliquées aux infrastructures.</p></a>
-      </div>
-    </section>
-
-    <section class="section" id="featured">
-      <div class="section-head">
-        <h2>Projets phares</h2>
-        <p>Ces entrées donnent le plus vite une impression de niveau, de cohérence et de potentiel. Elles servent de raccourci premium pour les visiteurs pressés.</p>
-      </div>
-      <div class="featured-grid">
-        <a class="featured" href="https://sugira-yannick.github.io/REFONTE-ET-SECURISATION-DU-SYSTEME-D-INFORMATION" target="_blank" rel="noopener noreferrer">
-          <span class="cat">Projet signature</span>
-          <h3>Refonte & Sécurisation du Système d'Information</h3>
-          <p>Une vision globale de l'infrastructure entreprise : architecture, sécurité, organisation, logique de transformation et capacité à raisonner à l'échelle du système d'information.</p>
-          <span class="tech">#réseau #sécurité #architecture</span>
-          <span class="cta">Visiter le projet</span>
-        </a>
-        <a class="featured" href="https://sugira-yannick.github.io/NetExpo/" target="_blank" rel="noopener noreferrer">
-          <span class="cat">Outil interactif</span>
-          <h3>NetExpo · Le trafic internet décortiqué</h3>
-          <p>41 protocoles répartis en 8 zones, captures décodées octet par octet, schéma logique animé d'une requête web et 4 QCM corrigés avec références RFC. Disponible aussi en application Android hors ligne.</p>
-          <span class="tech">#réseau #protocoles #osi #android</span>
-          <span class="cta">Ouvrir NetExpo</span>
-        </a>
-        <a class="featured" href="https://sugira-yannick.github.io/Cours-Admin-Systeme" target="_blank" rel="noopener noreferrer">
-          <span class="cat">Parcours technique</span>
-          <h3>Cours d'Administration Système</h3>
-          <p>La colonne vertébrale pédagogique du portail. Elle montre les fondamentaux, la profondeur de travail et la capacité à transformer un apprentissage en ressource exploitable.</p>
-          <span class="tech">#système #windows #linux</span>
-          <span class="cta">Explorer le cours</span>
-        </a>
-        <a class="featured" href="https://sugira-yannick.github.io/Divers-Commandes-Importantes" target="_blank" rel="noopener noreferrer">
-          <span class="cat">Reference terrain</span>
-          <h3>Diverses Commandes Importantes</h3>
-          <p>Une base utile au quotidien pour l'exploitation. Elle donne un signal fort de pragmatisme, de méthode et d'orientation opérationnelle sur des besoins concrets.</p>
-          <span class="tech">#powershell #bash #operations</span>
-          <span class="cta">Consulter la base</span>
-        </a>
-      </div>
-    </section>
-
-    <section class="section" id="audiences">
-      <div class="section-head">
-        <h2>Une entrée claire pour chaque type de visiteur</h2>
-        <p>Le portail doit être lisible immédiatement selon l'intention de visite : recrutement, apprentissage ou évaluation technique.</p>
-      </div>
-      <div class="audience-grid">
-        <a class="audience" href="#catalogue" data-nav-tab="portfolio" data-nav-tech="all">
-          <span class="cat">Pour recruteurs</span>
-          <h3>Voir le potentiel, la rigueur et la trajectoire</h3>
-          <p>Ici, l'objectif est de montrer un profil junior qui ne se contente pas d'apprendre, mais qui structure son travail, documente ses progrès et construit déjà une présence technique sérieuse sur le web.</p>
-          <span class="tech">#positionnement #portfolio #credibilite</span>
-        </a>
-        <a class="audience" href="#catalogue" data-nav-tab="academique" data-nav-tech="all">
-          <span class="cat">Pour apprenants</span>
-          <h3>Trouver une base claire pour apprendre et réviser</h3>
-          <p>Les contenus sont organisés pour faciliter la lecture, la navigation et la progression. Le portail sert à la fois de carte, de bibliothèque et de point d'entrée vers les ressources pédagogiques.</p>
-          <span class="tech">#cours #pedagogie #navigation</span>
-        </a>
-        <a class="audience" href="#catalogue" data-nav-tab="tp" data-nav-tech="all">
-          <span class="cat">Pour responsables techniques</span>
-          <h3>Évaluer la logique, la cohérence et le sens pratique</h3>
-          <p>Au-delà du rendu, le portail doit montrer une façon de penser l'infrastructure : relier les sujets, traiter les priorités et produire des ressources utiles pour un environnement réel.</p>
-          <span class="tech">#infrastructure #methode #terrain</span>
-        </a>
-      </div>
-    </section>
-
-    <section class="workspace" id="catalogue">
-      <aside class="sidebar">
-        <section class="panel glass">
-          <h2>Lecture du portail</h2>
-          <p>Le hub est organisé en grandes familles de repositories, puis en sous-domaines techniques pour rendre la lecture plus naturelle, plus rapide et plus professionnelle.</p>
-          <div class="signatures">
-            <div class="signature"><strong>Académique</strong><span>Contenus classés par administration système, réseaux, cloud, sécurité et gestion de projet.</span></div>
-            <div class="signature"><strong>Projets</strong><span>Travaux terrain regroupés par logique d'infrastructure, de déploiement et d'exploitation.</span></div>
-            <div class="signature"><strong>Référence rapide</strong><span>Accès direct à la base de commandes et à la vitrine professionnelle selon le besoin du visiteur.</span></div>
-          </div>
-        </section>
-        <section class="panel glass">
-          <h2>Parcours conseillés</h2>
-          <p>Le visiteur peut d'abord choisir une famille, puis descendre vers le bon sous-domaine : administration système, administration réseaux, cloud, supervision ou gestion de projet.</p>
-        </section>
-      </aside>
-
-      <main class="searchpanel">
-        <section class="panel glass">
-          <div class="tabs">
-            <button class="tab active" data-tab="all">Tout le portail</button>
-            <button class="tab" data-tab="academique">Cours académiques</button>
-            <button class="tab" data-tab="tp">Travaux pratiques</button>
-            <button class="tab" data-tab="commandes">Commandes admin</button>
-            <button class="tab" data-tab="portfolio">Portfolio</button>
-          </div>
-          <div class="searchbar" style="margin-top:16px">
-            <input id="searchInput" class="search" type="text" placeholder="Rechercher un repository, une compétence, un cours ou un projet...">
-            <button class="btn" id="resetFiltersBtn" type="button">Réinitialiser</button>
-          </div>
-          <div class="chips" style="margin-top:16px">
-            <button class="chip active" data-tech="all">Tous les domaines</button>
-            <button class="chip" data-tech="system">Système</button>
-            <button class="chip" data-tech="network">Réseau</button>
-            <button class="chip" data-tech="cloud">Cloud</button>
-            <button class="chip" data-tech="devops">DevOps</button>
-          </div>
-          <div class="meta" style="margin-top:16px"><span id="resultsCount">0 ressource visible</span><span>Les onglets filtrent le catalogue. Les cartes ouvrent directement les repositories dans un nouvel onglet.</span></div>
-        </section>
-        <div id="resourcesGrouped" class="category-stack"></div>
-      </main>
-    </section>
-
-    <footer class="footer">SUGIRA | Portail Système Réseau | Architecture, exploitation, sécurité, cloud et DevOps | Vitrine technique, pédagogique et professionnelle</footer>
+<header class="bar">
+  <div class="wrap">
+    <a class="id" href="#">
+      <img src="Images/Profile.png" alt="Sugira Yannick">
+      <span><b>SUGIRA YANNICK</b><small>Systèmes · réseaux · sécurité</small></span>
+    </a>
+    <nav>
+      <a href="#plan">Plan des cours</a>
+      <a href="#dossiers">Projets</a>
+      <a href="#outils">Outils</a>
+      <a href="#index">Index</a>
+      <a class="out" href="https://sugira-yannick.github.io/Portfolio">Portfolio</a>
+    </nav>
   </div>
+</header>
 
-  <script>
-    const ressources=[
-      
-      {titre:"Methodes Agiles",categorie:"academique",tech:"devops",url:"https://sugira-yannick.github.io/Methodes-Agiles",desc:"Scrum, Kanban et logiques agiles appliquees aux environnements techniques."},
-      {titre:"Administration & Sécurité BYOD",categorie:"academique",tech:"network",url:"https://sugira-yannick.github.io/Administration-et-Securite-des-Ecosystemes-BYOD",desc:"Sécurisation des équipements personnels et gouvernance des accès en entreprise."},
-      {titre:"Azure Hybride",categorie:"academique",tech:"cloud",url:"https://sugira-yannick.github.io/Azure-Hybride",desc:"Architectures cloud hybrides avec Azure et scénarios de transition."},
-      {titre:"Méthode Cycle V",categorie:"academique",tech:"system",url:"https://sugira-yannick.github.io/Methode-Cycle-V",desc:"Validation, vérification et discipline projet en ingénierie système."},
-      {titre:"Architecture Matérielle Fondamentale",categorie:"academique",tech:"system",url:"https://sugira-yannick.github.io/Architecture-Materielle-Ordinateur",desc:"Composants, bus, mémoire, processeur, entrées/sorties et compréhension structurée de l'architecture matérielle de l'ordinateur."},
-      {titre:"Administration Système",categorie:"academique",tech:"system",url:"https://sugira-yannick.github.io/Cours-Admin-Systeme",desc:"Fondamentaux d'administration Linux et Windows, logique d'exploitation et de maintenance."},
-      {titre:"NetExpo · Trafic internet",categorie:"academique",tech:"network",url:"https://sugira-yannick.github.io/NetExpo/",desc:"Anatomie de 41 protocoles, captures décodées, schéma logique animé et 4 QCM corrigés, du câble à l'application. Version Android hors ligne."},
-      {titre:"QCM Auto-évaluation AIS",categorie:"academique",tech:"system",url:"https://sugira-yannick.github.io/QCM",desc:"Questionnaires interactifs de révision pour le titre Administrateur d'Infrastructures Sécurisées, corrigés par compétence avec score et plan de progression."},
-      {titre:"Système d'Exploitation",categorie:"academique",tech:"system",url:"https://sugira-yannick.github.io/Systeme-Exploitation",desc:"Architecture fondamentale, gestion des ressources, ordonnancement, mémoire et mécanismes internes des systèmes d'exploitation."},
-      {titre:"SMSI - Sécurité de l'Information",categorie:"academique",tech:"network",url:"https://sugira-yannick.github.io/Systemes-de-Management-de-la-Securite-d-Information",desc:"ISO 27001, gestion des risques et cadres de conformité."},
-      {titre:"Administration & Sécurisation Réseaux",categorie:"academique",tech:"network",url:"https://sugira-yannick.github.io/Administrer-et-securiser-les-infrastructures-reseaux",desc:"Protection des infrastructures réseau, flux et défense en profondeur."},
-      {titre:"Administration & Sécurisation Systèmes",categorie:"academique",tech:"system",url:"https://sugira-yannick.github.io/Administrer-et-securiser-les-infrastructures-systemes",desc:"Hardening, patch management et logique de sécurisation des systèmes."},
-      {titre:"MCSA 70-740 - Windows Server 2016",categorie:"academique",tech:"system",url:"https://sugira-yannick.github.io/MCSA-70-740-Windows-Server-2016",desc:"Installation, stockage, virtualisation et socle serveur Windows."},
-      {titre:"MCSA 70-741 - Windows Server 2016",categorie:"academique",tech:"network",url:"https://sugira-yannick.github.io/MCSA-70-741-Windows-Server-2016/",desc:"Services réseau : DNS, DHCP, IPAM et connectivité."},
-      {titre:"MCSA 70-742 - Windows Server 2016",categorie:"academique",tech:"system",url:"https://sugira-yannick.github.io/MCSA-70-742-Windows-Server-2016/",desc:"Active Directory, identités, GPO et gouvernance des accès."},
-      {titre:"Télémétrie & Supervision d'Infrastructure",categorie:"academique",tech:"devops",url:"https://sugira-yannick.github.io/TELEMETRIE-SYSTEMIQUE-ET-SUPERVISION-D-INFRASTRUCTURE",desc:"Observabilité, monitoring et supervision avancée."},
-      {titre:"Refonte & Sécurisation du SI",categorie:"tp",tech:"network",url:"https://sugira-yannick.github.io/REFONTE-ET-SECURISATION-DU-SYSTEME-D-INFORMATION",desc:"Projet global de refonte d'infrastructure sécurisée avec logique d'entreprise."},
-      {titre:"EVE-NG & ELK Stack",categorie:"tp",tech:"network",url:"https://sugira-yannick.github.io/Presentation-Eve-ng-ELK",desc:"Simulation réseau et centralisation de logs dans une logique de laboratoire."},
-      {titre:"Deploiement Serveur Debian Production",categorie:"tp",tech:"system",url:"https://sugira-yannick.github.io/Deploiement-Serveur-Debian-Production",desc:"Installation, configuration et mise en production d'un serveur Debian."},
-      {titre:"Infrastructure Active Directory",categorie:"tp",tech:"system",url:"https://sugira-yannick.github.io/Infrastructure-Active-Directory-Services-Metiers",desc:"Déploiement complet d'une infrastructure AD orientée services métiers."},
-      {titre:"Kubernetes sur Azure",categorie:"tp",tech:"cloud",url:"https://sugira-yannick.github.io/Deploiement-Kubernetes-sur-Azure",desc:"Orchestration de conteneurs et mise en oeuvre d'AKS."},
-      {titre:"Plateforme Messagerie Entreprise",categorie:"tp",tech:"system",url:"https://sugira-yannick.github.io/Plateforme-de-Messagerie-Entreprise",desc:"Conception et déploiement d'une plateforme de messagerie sécurisée."},
-      {titre:"Supervision Centralisée",categorie:"tp",tech:"devops",url:"https://sugira-yannick.github.io/Plateforme-de-Supervision-Centralisee",desc:"Mise en place d'une solution de monitoring et de pilotage d'infrastructure."},
-      {titre:"Infrastructure Windows Entreprise Sécurisée",categorie:"tp",tech:"system",url:"https://sugira-yannick.github.io/Deploiement-Infrastructure-Windows-Entreprise-Securise",desc:"Architecture Windows sécurisée, orientée exploitation et entreprise."},
-      {titre:"Plateforme Base de Données Centralisée",categorie:"tp",tech:"cloud",url:"https://sugira-yannick.github.io/Plateforme-de-Base-de-Donnees-Centralisee",desc:"Centralisation, haute disponibilité et logique de service pour les bases de données."},
-      {titre:"Commandes Administrateur",categorie:"commandes",tech:"system",url:"https://sugira-yannick.github.io/Divers-Commandes-Importantes",desc:"PowerShell, Bash et commandes réseau essentielles pour les opérations quotidiennes."},
-      {titre:"Portfolio Professionnel",categorie:"portfolio",tech:"devops",url:"https://sugira-yannick.github.io/Portfolio",desc:"Présentation du parcours, des projets, des objectifs et de l'identité professionnelle."}
-    ];
-    let currentTab="all",currentTech="all",currentSearch="";
-    const grouped=document.getElementById("resourcesGrouped"),resultsCount=document.getElementById("resultsCount");
-    const esc=s=>{const d=document.createElement("div");d.textContent=s;return d.innerHTML;};
-    const icon=(cat,tech)=>tech==="network"?"🌐":tech==="cloud"?"☁️":tech==="devops"?"🔄":tech==="system"?"🖥️":cat==="portfolio"?"🎯":cat==="commandes"?"⌨️":"📘";
-    const catLabel=cat=>({academique:"Académique",tp:"Projet terrain",commandes:"Base de commandes",portfolio:"Vitrine pro"})[cat]||"Ressource";
-    const techLabel=tech=>({system:"système",network:"réseau",cloud:"cloud",devops:"devops"})[tech]||tech;
-    const categoryMeta={
-      academique:{title:"Académique",desc:"Cours et référentiels organisés par discipline pour guider l'apprentissage et faciliter la consultation ciblée."},
-      tp:{title:"Projets",desc:"Travaux techniques et mises en situation regroupés par type d'environnement, d'infrastructure et de pratique terrain."},
-      commandes:{title:"Base de commandes",desc:"Références opérationnelles structurées pour retrouver rapidement les commandes utiles selon le contexte d'administration."},
-      portfolio:{title:"Vitrine pro",desc:"Espace de présentation pour donner une lecture claire du parcours, du positionnement et des objectifs professionnels."}
-    };
-    const subgroupMeta={
-      academique:{
-        system:"Administration système",
-        network:"Administration réseaux et sécurité",
-        cloud:"Cloud hybride et architecture",
-        devops:"Gestion de projet, agilité et supervision"
-      },
-      tp:{
-        system:"Projets systèmes et services",
-        network:"Projets réseaux et sécurité",
-        cloud:"Projets cloud et plateformes",
-        devops:"Supervision, automatisation et pilotage"
-      },
-      commandes:{
-        system:"Système, exploitation et shell",
-        network:"Réseau et connectivité",
-        cloud:"Cloud et conteneurs",
-        devops:"Automatisation et supervision"
-      },
-      portfolio:{
-        devops:"Présentation professionnelle"
-      }
-    };
-    const categoryOrder=["academique","tp","commandes","portfolio"];
-    const techOrder=["system","network","cloud","devops"];
-    function stats(){document.getElementById("stat-total").textContent=ressources.length;document.getElementById("stat-domains").textContent=new Set(ressources.map(r=>r.tech)).size;document.getElementById("stat-tracks").textContent=3;}
-    function filtered(){return ressources.filter(r=>(currentTab==="all"||r.categorie===currentTab)&&(currentTech==="all"||r.tech===currentTech)&&(currentSearch===""||r.titre.toLowerCase().includes(currentSearch)||r.desc.toLowerCase().includes(currentSearch)));}
-    function card(item){return `<a class="resource glass" href="${item.url}" target="_blank" rel="noopener noreferrer" data-url="${item.url}" data-title="${esc(item.titre)}"><div class="resource-top"><div class="icon">${icon(item.categorie,item.tech)}</div><span class="cat">${catLabel(item.categorie)}</span></div><h3>${esc(item.titre)}</h3><p>${esc(item.desc)}</p><div class="resource-bottom"><span class="tech">#${techLabel(item.tech)}</span><span class="cta">Ouvrir</span></div></a>`;}
-    function render(){
-      const items=filtered(); resultsCount.textContent=`${items.length} ressource${items.length>1?"s":""} visible${items.length>1?"s":""}`;
-      if(!items.length){grouped.innerHTML=`<div class="empty"><strong>Aucune ressource ne correspond à ce filtre.</strong><p>Essaie de changer le domaine, la catégorie ou le texte de recherche pour retrouver un repository.</p></div>`;return;}
-      grouped.innerHTML=categoryOrder.map(cat=>{
-        const categoryItems=items.filter(item=>item.categorie===cat);
-        if(!categoryItems.length)return "";
-        const meta=categoryMeta[cat];
-        const subgroups=techOrder.map(tech=>{
-          const techItems=categoryItems.filter(item=>item.tech===tech);
-          if(!techItems.length)return "";
-          const subgroupLabel=(subgroupMeta[cat]&&subgroupMeta[cat][tech])||techLabel(tech);
-          return `<section class="subgroup"><div class="subgroup-title"><h4>${esc(subgroupLabel)}</h4><span>${techItems.length} repository${techItems.length>1?"s":""}</span></div><div class="grid">${techItems.map(card).join("")}</div></section>`;
-        }).join("");
-        return `<section class="catalog-section glass"><div class="catalog-header"><span class="cat">${esc(meta.title)}</span><h3>${esc(meta.title)}</h3><p>${esc(meta.desc)}</p></div><div class="subgroup-stack">${subgroups}</div></section>`;
-      }).join("");
+<div class="wrap">
+  <div class="head">
+    <div>
+      <div class="kick"><i></i>Portail · mis à jour le <span id="maj"></span></div>
+      <h1>Infrastructures,<br><span>cours</span> et projets</h1>
+      <p class="lead">Tout ce que je publie sur GitHub, rangé au même endroit. Les <b>cours</b> sont organisés en lignes thématiques, les <b>projets</b> sont documentés planche par planche, et les <b>outils</b> servent à réviser et à pratiquer.</p>
+    </div>
+    <div class="count">
+      <div><b id="nc">0</b><small>cours</small></div>
+      <div><b id="np">0</b><small>projets</small></div>
+      <div><b id="nt">0</b><small>outils</small></div>
+    </div>
+  </div>
+</div>
+
+<section id="plan">
+  <div class="wrap">
+    <div class="sh"><span class="no">01</span><h2>Plan des cours</h2><p>Chaque ligne est un domaine.<br>Les correspondances relient les cours qui se recoupent.</p></div>
+    <div class="plan">
+      <svg id="carte" viewBox="0 0 1200 560" role="img" aria-label="Plan des cours par domaine"></svg>
+      <div class="planlist" id="planlist"></div>
+      <div class="legend" id="legende"></div>
+    </div>
+  </div>
+</section>
+
+<section id="dossiers">
+  <div class="wrap">
+    <div class="sh"><span class="no">02</span><h2>Projets</h2><p>Dossiers de réalisation :<br>contexte, architecture, mise en œuvre, validation.</p></div>
+    <div class="dossiers" id="grille"></div>
+  </div>
+</section>
+
+<section class="tools" id="outils">
+  <div class="wrap">
+    <div class="sh"><span class="no">03</span><h2>Outils</h2><p>Pour réviser, pratiquer<br>et retrouver une commande.</p></div>
+    <div class="tgrid" id="outilsg"></div>
+  </div>
+</section>
+
+<section id="index">
+  <div class="wrap">
+    <div class="sh"><span class="no">04</span><h2>Index</h2><p id="nres"></p></div>
+    <div class="ctrl" id="ctrl"><input id="q" type="search" placeholder="Rechercher : Active Directory, VLAN, Azure, ISO 27001…" aria-label="Rechercher"></div>
+    <table><thead><tr><th>Titre</th><th class="t">Type</th><th>Domaine</th></tr></thead><tbody id="tb"></tbody></table>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Sugira Yannick</span>
+    <a href="https://sugira-yannick.github.io/Portfolio">Portfolio</a>
+    <a href="https://github.com/Sugira-Yannick">GitHub</a>
+    <a href="https://github.com/Sugira-Yannick/Portail">Source du portail</a>
+    <span class="r">Licence MIT</span>
+  </div>
+</footer>
+
+<script>
+var BASE = 'https://sugira-yannick.github.io/';
+
+var LIGNES = {
+  fdn: { nom: 'Fondamentaux', c: '#ec4899' },
+  sys: { nom: 'Système', c: '#22c55e' },
+  net: { nom: 'Réseau', c: '#06b6d4' },
+  sec: { nom: 'Sécurité', c: '#ef4444' },
+  cld: { nom: 'Cloud et supervision', c: '#a855f7' },
+  mth: { nom: 'Méthodes', c: '#eab308' }
+};
+
+/* cours : x, y sur le plan ; l = lignes desservies (la première donne la couleur dans l'index) */
+var COURS = [
+  { id: 'hw', t: 'Architecture matérielle', u: 'Architecture-Materielle-Ordinateur', d: 'Processeur, mémoire, bus, périphériques et unités de mesure.', l: ['fdn'], x: 90, y: 110, lab: 'b' },
+  { id: 'os', t: "Système d'exploitation", u: 'Systeme-Exploitation', d: 'Processus, ordonnancement, mémoire virtuelle, systèmes de fichiers.', l: ['fdn'], x: 290, y: 110, lab: 'b' },
+  { id: 'adm', t: 'Administration système', u: 'Cours-Admin-Systeme', d: 'Modules Linux, Windows et réseau, en version condensée et filtrée.', l: ['fdn', 'sys'], x: 490, y: 110, lab: 't' },
+  { id: '740', t: 'MCSA 70-740', u: 'MCSA-70-740-Windows-Server-2016', d: 'Windows Server 2016 : installation, stockage, Hyper-V, clusters.', l: ['sys'], x: 660, y: 110, lab: 't' },
+  { id: '742', t: 'MCSA 70-742', u: 'MCSA-70-742-Windows-Server-2016/', d: 'Active Directory, identités, GPO, AD CS et AD FS.', l: ['sys'], x: 830, y: 110, lab: 't' },
+  { id: 'ass', t: 'Sécurisation des systèmes', u: 'Administrer-et-securiser-les-infrastructures-systemes', d: 'Durcissement, correctifs, sauvegarde et exploitation sécurisée.', l: ['sys', 'sec'], x: 1010, y: 330, lab: 'r' },
+  { id: '741', t: 'MCSA 70-741', u: 'MCSA-70-741-Windows-Server-2016/', d: 'Services réseau Windows : DNS, DHCP, IPAM, VPN.', l: ['net'], x: 90, y: 450, lab: 'b' },
+  { id: 'asr', t: 'Sécurisation des réseaux', u: 'Administrer-et-securiser-les-infrastructures-reseaux', d: 'VLAN, routage, VPN IPsec, filtrage et défense en profondeur.', l: ['net', 'sec'], x: 520, y: 330, lab: 't' },
+  { id: 'byod', t: 'Écosystèmes BYOD', u: 'Administration-et-Securite-des-Ecosystemes-BYOD', d: "Équipements personnels en entreprise : MDM, MAM, contrôle d'accès.", l: ['sec', 'net'], x: 690, y: 330, lab: 'b' },
+  { id: 'smsi', t: 'SMSI · ISO 27001', u: 'Systemes-de-Management-de-la-Securite-d-Information', d: 'Analyse de risques, déclaration d’applicabilité, conformité.', l: ['sec'], x: 855, y: 330, lab: 'b' },
+  { id: 'az', t: 'Azure hybride', u: 'Azure-Hybride', d: 'VPN site à site, peering, NSG et services hybrides.', l: ['cld'], x: 1130, y: 470, lab: 'b' },
+  { id: 'tel', t: 'Télémétrie et supervision', u: 'TELEMETRIE-SYSTEMIQUE-ET-SUPERVISION-D-INFRASTRUCTURE', d: 'Métriques, journaux, alertes et observabilité.', l: ['cld'], x: 860, y: 470, lab: 'b' },
+  { id: 'agi', t: 'Méthodes agiles', u: 'Methodes-Agiles', d: 'Scrum, Kanban et pilotage de projets techniques.', l: ['mth'], x: 90, y: 250, lab: 'b' },
+  { id: 'cyv', t: 'Cycle en V', u: 'Methode-Cycle-V', d: 'Spécification, conception, recette : la discipline projet.', l: ['mth'], x: 290, y: 250, lab: 'b' }
+];
+
+/* tracés : suites de points (id de cours ou coordonnées) */
+var TRACES = [
+  ['fdn', ['hw', 'os', 'adm']],
+  ['sys', ['adm', '740', '742', [1010, 290], 'ass']],
+  ['net', ['741', [400, 450], 'asr', 'byod']],
+  ['sec', ['asr', 'byod', 'smsi', 'ass']],
+  ['cld', ['ass', [1010, 470], 'tel']], ['cld', [[1010, 470], 'az']],
+  ['mth', ['agi', 'cyv', [400, 250]]]
+];
+
+var PROJETS = [
+  { t: 'Refonte et sécurisation du SI', u: 'REFONTE-ET-SECURISATION-DU-SYSTEME-D-INFORMATION', d: "Reprise complète d'un système d'information d'entreprise : architecture réseau, segmentation, DMZ, services et sécurité.", k: ['Segmentation', 'DMZ', 'Sécurité'], l: 'sec' },
+  { t: 'Infrastructure Windows sécurisée', u: 'Deploiement-Infrastructure-Windows-Entreprise-Securise', d: 'AD, DNS, DHCP, IPAM, réplication, administration par WAC, audit PingCastle et Purple Knight.', k: ['Windows Server', 'AD DS', 'Audit'], l: 'sys' },
+  { t: 'Serveur Debian en production', u: 'Deploiement-Serveur-Debian-Production', d: 'Installation, durcissement SSH, pare-feu nftables, fail2ban et mise en service.', k: ['Debian 13', 'nftables', 'fail2ban'], l: 'sys' },
+  { t: 'Active Directory et services métiers', u: 'Infrastructure-Active-Directory-Services-Metiers', d: 'Annuaire, GPO, délégation et PKI au service des métiers.', k: ['AD DS', 'AD CS', 'GPO'], l: 'sys' },
+  { t: 'Supervision centralisée', u: 'Plateforme-de-Supervision-Centralisee', d: 'Prometheus, Grafana et exportateurs Linux et Windows, alertes et tableaux de bord.', k: ['Prometheus', 'Grafana'], l: 'cld' },
+  { t: 'Messagerie d’entreprise', u: 'Plateforme-de-Messagerie-Entreprise', d: 'Postfix, Dovecot et MySQL, avec chiffrement TLS et filtrage anti-spam.', k: ['Postfix', 'MySQL', 'TLS'], l: 'sys' },
+  { t: 'Base de données centralisée', u: 'Plateforme-de-Base-de-Donnees-Centralisee', d: 'MariaDB et MySQL : comptes, droits et sauvegarde.', k: ['MariaDB', 'MySQL'], l: 'sys' },
+  { t: 'Kubernetes sur Azure', u: 'Deploiement-Kubernetes-sur-Azure', d: 'Cluster AKS, registre ACR, déploiements et services pilotés avec kubectl.', k: ['AKS', 'Kubernetes', 'Azure'], l: 'cld' },
+  { t: 'EVE-NG et pile ELK', u: 'Presentation-Eve-ng-ELK', d: 'Laboratoire réseau virtualisé et centralisation des journaux avec Elasticsearch, Logstash et Kibana.', k: ['EVE-NG', 'ELK'], l: 'net' }
+];
+
+var OUTILS = [
+  { t: 'NetExpo', u: 'NetExpo/', k: 'Trafic internet', d: '41 protocoles en 8 zones, trames décodées octet par octet, schéma animé d’une requête web et 4 QCM corrigés. Existe aussi en application Android.', c: '#4af2c8', code: '<i>$</i> curl https://example.com\n<i>→</i> DNS · TCP · TLS 1.3 · HTTP/2' },
+  { t: 'QCM AIS', u: 'QCM', k: 'Auto-évaluation', d: 'Questionnaires du titre Administrateur d’infrastructures sécurisées, corrigés par compétence avec score.', c: '#eab308', code: '<i>score</i> 34/40  <i>·</i>  CP3 à revoir' },
+  { t: 'Commandes', u: 'Divers-Commandes-Importantes', k: 'Mémo terrain', d: 'PowerShell, Bash et commandes réseau classées par usage.', c: '#06b6d4', code: '<i>PS&gt;</i> Get-ADUser -Filter *\n<i>$</i> ss -tulpn' }
+];
+
+var SVGNS = 'http://www.w3.org/2000/svg';
+function E(tag, at, par) { var e = document.createElementNS(SVGNS, tag); for (var k in at) e.setAttribute(k, at[k]); if (par) par.appendChild(e); return e; }
+function esc(s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+var byId = {}; COURS.forEach(function (c) { byId[c.id] = c; });
+function pt(p) { return typeof p === 'string' ? [byId[p].x, byId[p].y] : p; }
+
+/* plan */
+(function () {
+  var svg = document.getElementById('carte');
+  /* décalage léger quand deux lignes partagent un tronçon */
+  var used = {};
+  TRACES.forEach(function (tr) {
+    var key = tr[0], L = LIGNES[key], pts = tr[1].map(pt), d = '';
+    var off = 0;
+    for (var i = 0; i < pts.length - 1; i++) {
+      var seg = [pts[i], pts[i + 1]].map(String).sort().join('|');
+      if (used[seg]) off = 7; used[seg] = 1;
     }
-    function open(url){window.open(url,"_blank","noopener,noreferrer");}
-    function syncFilterUi(){
-      document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===currentTab));
-      document.querySelectorAll(".chip").forEach(b=>b.classList.toggle("active",b.dataset.tech===currentTech));
-    }
-    function applyFilters(tab,tech){
-      currentTab=tab;
-      currentTech=tech;
-      syncFilterUi();
-      render();
-      document.getElementById("catalogue").scrollIntoView({behavior:"smooth",block:"start"});
-    }
-    function resetAll(){currentTab="all";currentTech="all";currentSearch="";document.getElementById("searchInput").value="";syncFilterUi();render();}
-    document.querySelectorAll(".tab").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(b=>b.classList.remove("active"));btn.classList.add("active");currentTab=btn.dataset.tab;render();}));
-    document.querySelectorAll(".chip").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".chip").forEach(b=>b.classList.remove("active"));btn.classList.add("active");currentTech=btn.dataset.tech;render();}));
-    document.querySelectorAll("[data-nav-tab][data-nav-tech]").forEach(link=>link.addEventListener("click",event=>{event.preventDefault();applyFilters(link.dataset.navTab,link.dataset.navTech);}));
-    document.getElementById("searchInput").addEventListener("input",e=>{currentSearch=e.target.value.trim().toLowerCase();render();});
-    document.getElementById("resetFiltersBtn").addEventListener("click",resetAll);
-    document.getElementById("openPortfolioBtn").addEventListener("click",()=>open("https://sugira-yannick.github.io/Portfolio"));
-    stats(); render();
-  </script>
+    pts.forEach(function (p, i) { d += (i ? 'L' : 'M') + p[0] + ' ' + (p[1] + (off && pts[i][1] === pts[0][1] ? 0 : 0)) ; });
+    E('path', { d: d, class: 'ln', stroke: L.c, transform: off ? 'translate(0,' + off + ')' : '' }, svg);
+  });
+  COURS.forEach(function (c) {
+    var a = E('a', { href: BASE + c.u, class: 'st' + (c.l.length > 1 ? ' x' : '') }, svg);
+    E('title', {}, a).textContent = c.t + ' · ' + c.d;
+    E('circle', { cx: c.x, cy: c.y + (c.l.length > 1 ? 3 : 0), r: c.l.length > 1 ? 12 : 9 }, a);
+    var tx = c.x, ty = c.y + 34, anchor = 'middle';
+    if (c.lab === 't') ty = c.y - 40;
+    if (c.lab === 'r') { tx = c.x + 22; ty = c.y + 5; anchor = 'start'; }
+    var t = E('text', { x: tx, y: ty, 'text-anchor': anchor }, a); t.textContent = c.t;
+    var s = E('text', { x: tx, y: ty + 15, 'text-anchor': anchor, class: 's' }, a);
+    s.textContent = c.l.map(function (k) { return LIGNES[k].nom; }).join(' · ');
+  });
+  /* pastilles de terminus */
+  [['fdn', 'hw', -44, 0], ['net', '741', -44, 0], ['mth', 'agi', -44, 0], ['cld', 'az', 44, 0]].forEach(function (b) {
+    var c = byId[b[1]], L = LIGNES[b[0]], g = E('g', { class: 'tag' }, svg);
+    E('rect', { x: c.x + b[2] - 16, y: c.y - 11, width: 32, height: 22, rx: 4, fill: L.c }, g);
+    var t = E('text', { x: c.x + b[2], y: c.y + 4.5, 'text-anchor': 'middle' }, g); t.textContent = L.nom.charAt(0);
+  });
+  var lg = document.getElementById('legende'), pl = document.getElementById('planlist');
+  Object.keys(LIGNES).forEach(function (k) {
+    var L = LIGNES[k], n = COURS.filter(function (c) { return c.l.indexOf(k) > -1; });
+    lg.insertAdjacentHTML('beforeend', '<span style="--c:' + L.c + '"><i></i>' + esc(L.nom) + ' <em>' + n.length + '</em></span>');
+    pl.insertAdjacentHTML('beforeend', '<div class="ligne" style="--c:' + L.c + '"><h4><i></i>' + esc(L.nom) + '</h4><ol>' + n.map(function (c) { return '<li><a href="' + BASE + c.u + '">' + esc(c.t) + '</a></li>'; }).join('') + '</ol></div>');
+  });
+})();
+
+/* projets */
+(function () {
+  var g = document.getElementById('grille');
+  PROJETS.forEach(function (p, i) {
+    g.insertAdjacentHTML('beforeend', '<a class="dos" style="--c:' + LIGNES[p.l].c + '" href="' + BASE + p.u + '"><span class="tab"></span><div class="top"><div class="ref">DOSSIER ' + String(i + 1).padStart(2, '0') + '</div><h3>' + esc(p.t) + '</h3><p>' + esc(p.d) + '</p></div><div class="car"><div><div class="chips">' + p.k.map(function (k) { return '<span>' + esc(k) + '</span>'; }).join('') + '</div></div><div>Ouvrir →</div></div></a>');
+  });
+})();
+
+/* outils */
+(function () {
+  var g = document.getElementById('outilsg');
+  OUTILS.forEach(function (o) {
+    g.insertAdjacentHTML('beforeend', '<a class="tool" style="--c:' + o.c + '" href="' + BASE + o.u + '"><div class="k">' + esc(o.k) + '</div><h3>' + esc(o.t) + '</h3><p>' + esc(o.d) + '</p><code>' + o.code + '</code></a>');
+  });
+})();
+
+/* index */
+(function () {
+  var all = COURS.map(function (c) { return { t: c.t, u: c.u, d: c.d, ty: 'Cours', l: c.l[0] }; })
+    .concat(PROJETS.map(function (p) { return { t: p.t, u: p.u, d: p.d + ' ' + p.k.join(' '), ty: 'Projet', l: p.l }; }))
+    .concat(OUTILS.map(function (o) { return { t: o.t, u: o.u, d: o.d, ty: 'Outil', l: 'trv' }; }));
+  var LX = Object.assign({ trv: { nom: 'Transversal', c: '#4af2c8' } }, LIGNES);
+  var ctrl = document.getElementById('ctrl'), q = document.getElementById('q'), tb = document.getElementById('tb'), cur = 'all';
+  var bs = [['all', 'Tout', '#0d0d1e']].concat(Object.keys(LIGNES).map(function (k) { return [k, LIGNES[k].nom, LIGNES[k].c]; }));
+  bs.forEach(function (b) {
+    var e = document.createElement('button'); e.innerHTML = '<i style="--c:' + b[2] + '"></i>' + esc(b[1]); if (b[0] === 'all') e.className = 'on';
+    e.onclick = function () { cur = b[0]; Array.prototype.forEach.call(ctrl.querySelectorAll('button'), function (x) { x.classList.toggle('on', x === e); }); draw(); };
+    ctrl.appendChild(e);
+  });
+  function norm(s) { return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+  function draw() {
+    var w = norm(q.value.trim());
+    var r = all.filter(function (x) { return (cur === 'all' || x.l === cur) && (!w || norm(x.t + ' ' + x.d + ' ' + x.ty).indexOf(w) > -1); });
+    tb.innerHTML = r.length ? r.map(function (x) {
+      return '<tr><td><a href="' + BASE + x.u + '">' + esc(x.t) + '</a><span class="d">' + esc(x.d.split('. ')[0]) + '</span></td><td class="t">' + x.ty + '</td><td><span class="pill" style="--c:' + LX[x.l].c + '"><i></i>' + esc(LX[x.l].nom) + '</span></td></tr>';
+    }).join('') : '<tr><td colspan="3" class="none">Aucun résultat pour cette recherche.</td></tr>';
+    document.getElementById('nres').textContent = r.length + ' entrée' + (r.length > 1 ? 's' : '') + ' sur ' + all.length;
+  }
+  q.oninput = draw; draw();
+})();
+
+document.getElementById('nc').textContent = COURS.length;
+document.getElementById('np').textContent = PROJETS.length;
+document.getElementById('nt').textContent = OUTILS.length;
+(function () { var d = new Date(document.lastModified); var m = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre']; document.getElementById('maj').textContent = d.getDate() + ' ' + m[d.getMonth()] + ' ' + d.getFullYear(); })();
+</script>
 </body>
 </html>
