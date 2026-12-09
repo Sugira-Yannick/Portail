@@ -1,3 +1,5 @@
+![Portail des projets](https://repository-images.githubusercontent.com/1198501933/37ea5440-92fe-4ef7-bc64-40fc25dc25a0)
+
 # Portail
 
 Point d'entrée vers mes cours, projets et outils en administration systèmes, réseaux et sécurité.
