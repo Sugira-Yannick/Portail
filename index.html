@@ -43,9 +43,10 @@ h1{margin:16px 0 14px;font:900 clamp(32px,5vw,56px)/1.02 Orbitron,sans-serif;col
 h1 span{color:transparent;-webkit-text-stroke:1.5px var(--ink)}
 .lead{max-width:640px;margin:0;font-size:20px;color:var(--tx)}
 .lead b{color:var(--ink)}
-.count{display:grid;grid-template-columns:repeat(3,auto);gap:0;border:1.5px solid var(--ink);border-radius:6px;overflow:hidden;background:var(--bg2)}
+.count{display:grid;grid-template-columns:repeat(4,auto);gap:0;border:1.5px solid var(--ink);border-radius:6px;overflow:hidden;background:var(--bg2)}
 .count div{padding:14px 22px;border-right:1px solid var(--ln)}
-.count div:last-child{border-right:0}
+.count a{padding:14px 22px;background:#080812;text-decoration:none}
+.count a b{color:var(--p)}.count a small{color:#9fb0c2}.count a:hover b{color:#fff}
 .count b{display:block;font:800 30px/1 Orbitron,sans-serif;color:var(--ink)}
 .count small{font:400 10px/1 "JetBrains Mono",monospace;letter-spacing:1.5px;text-transform:uppercase;color:var(--tx3)}
 
@@ -109,6 +110,17 @@ section{padding:44px 0}
 .tool code{display:block;margin-top:16px;padding:10px 12px;background:#12122a;border-radius:4px;font:400 12px/1.5 "JetBrains Mono",monospace;color:var(--p);white-space:pre;overflow:hidden}
 .tool code i{color:#5f6f82;font-style:normal}
 
+/* anatomy */
+.agrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid #1d1d3a;border-left:1px solid #1d1d3a}
+.anat{display:flex;flex-direction:column;padding:22px;text-decoration:none;border-right:1px solid #1d1d3a;border-bottom:1px solid #1d1d3a;transition:background .15s}
+.anat:hover,.anat:focus-visible{background:#12122a;outline:none}
+.anat h3{margin:0 0 8px;font:700 19px/1.25 Orbitron,sans-serif;color:#eef4ff}
+.anat:hover h3,.anat:focus-visible h3{color:var(--p)}
+.anat p{margin:0 0 20px;font-size:17px;line-height:1.45;color:#9fb0c2}
+.anat .z{display:flex;gap:3px;margin-top:auto}
+.anat .z i{height:10px;border-radius:1px;background:var(--c)}
+.anat small{margin-top:10px;font:400 12px/1.3 "JetBrains Mono",monospace;color:#8899aa}
+
 /* index */
 .ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
 .ctrl input{flex:1;min-width:220px;padding:11px 14px;border:1.5px solid var(--ln2);border-radius:4px;background:var(--bg2);font:500 16px Rajdhani,sans-serif;color:var(--ink);outline:none}
@@ -138,15 +150,17 @@ footer .r{margin-left:auto}
   .head{grid-template-columns:1fr}
   .dossiers{grid-template-columns:1fr 1fr}.dos.big{grid-column:span 2}
   .tgrid{grid-template-columns:1fr}
+  .agrid{grid-template-columns:1fr 1fr}
   .bar nav a:not(.out){display:none}
 }
 @media(max-width:700px){
   .wrap{padding:0 16px}
+  .agrid{grid-template-columns:1fr}
   .dossiers{grid-template-columns:1fr}.dos.big{grid-column:auto}
   .plan svg{display:none}.planlist{display:block}
   .sh{flex-wrap:wrap}.sh p{margin:0;text-align:left;width:100%}
   td.t,th.t{display:none}
-  .count div{padding:12px 14px}
+  .count{grid-template-columns:repeat(4,1fr)}.count div,.count a{padding:12px 10px}.count small{letter-spacing:.5px}
 }
 .planlist .ligne{margin:0 0 16px;position:relative}
 .planlist h4{margin:0 0 6px;font:700 13px/1 Orbitron,sans-serif;color:var(--ink);display:flex;align-items:center;gap:8px}
@@ -167,6 +181,7 @@ footer .r{margin-left:auto}
     </a>
     <nav>
       <a href="#plan">Plan des cours</a>
+      <a href="#anatomy">Anatomy</a>
       <a href="#dossiers">Projets</a>
       <a href="#outils">Outils</a>
       <a href="#index">Index</a>
@@ -186,6 +201,7 @@ footer .r{margin-left:auto}
       <div><b id="nc">0</b><small>cours</small></div>
       <div><b id="np">0</b><small>projets</small></div>
       <div><b id="nt">0</b><small>outils</small></div>
+      <a href="#anatomy"><b id="na">0</b><small>anatomy</small></a>
     </div>
   </div>
 </div>
@@ -201,23 +217,30 @@ footer .r{margin-left:auto}
   </div>
 </section>
 
+<section class="tools" id="anatomy">
+  <div class="wrap">
+    <div class="sh"><span class="no">02</span><h2>Anatomy</h2><p>Une infrastructure démontée pièce par pièce.<br>Chaque bande montre ses zones, à l’échelle.</p></div>
+    <div class="agrid" id="anatg"></div>
+  </div>
+</section>
+
 <section id="dossiers">
   <div class="wrap">
-    <div class="sh"><span class="no">02</span><h2>Projets</h2><p>Dossiers de réalisation :<br>contexte, architecture, mise en œuvre, validation.</p></div>
+    <div class="sh"><span class="no">03</span><h2>Projets</h2><p>Dossiers de réalisation :<br>contexte, architecture, mise en œuvre, validation.</p></div>
     <div class="dossiers" id="grille"></div>
   </div>
 </section>
 
 <section class="tools" id="outils">
   <div class="wrap">
-    <div class="sh"><span class="no">03</span><h2>Outils</h2><p>Pour réviser, pratiquer<br>et retrouver une commande.</p></div>
+    <div class="sh"><span class="no">04</span><h2>Outils</h2><p>Pour réviser, pratiquer<br>et retrouver une commande.</p></div>
     <div class="tgrid" id="outilsg"></div>
   </div>
 </section>
 
 <section id="index">
   <div class="wrap">
-    <div class="sh"><span class="no">04</span><h2>Index</h2><p id="nres"></p></div>
+    <div class="sh"><span class="no">05</span><h2>Index</h2><p id="nres"></p></div>
     <div class="ctrl" id="ctrl"><input id="q" type="search" placeholder="Rechercher : Active Directory, VLAN, Azure, ISO 27001…" aria-label="Rechercher"></div>
     <table><thead><tr><th>Titre</th><th class="t">Type</th><th>Domaine</th></tr></thead><tbody id="tb"></tbody></table>
   </div>
@@ -285,6 +308,19 @@ var PROJETS = [
   { t: 'EVE-NG et pile ELK', u: 'Presentation-Eve-ng-ELK', d: 'Laboratoire réseau virtualisé et centralisation des journaux avec Elasticsearch, Logstash et Kibana.', k: ['EVE-NG', 'ELK'], l: 'net' }
 ];
 
+/* z : zones de chaque Anatomy, [couleur, nombre d'éléments] */
+var ANATOMY = [
+  { t: 'NetExpo', u: 'NetExpo/NetExpo_Anatomy.html', n: '41 protocoles', d: 'Le trafic internet, de la trame Ethernet à la page web.', l: 'trv', z: [['#ef4444', 5], ['#f97316', 5], ['#eab308', 3], ['#22c55e', 3], ['#06b6d4', 6], ['#a855f7', 6], ['#4af2c8', 8], ['#ec4899', 5]] },
+  { t: 'SysExpo', u: 'SysExpo/SysExpo_Anatomy.html', n: '40 notions', d: 'Concevoir un système qui tient la charge et résiste aux pannes.', l: 'trv', z: [['#ef4444', 3], ['#f97316', 5], ['#eab308', 11], ['#22c55e', 4], ['#06b6d4', 4], ['#a855f7', 4], ['#4af2c8', 3], ['#ec4899', 2], ['#eef4ff', 4]] },
+  { t: 'Matériel et OS', u: 'Architecture-Materielle-Ordinateur/Materiel_OS_Anatomy.html', n: '45 briques', d: 'De l’alimentation électrique au fichier ouvert.', l: 'fdn', z: [['#ef4444', 5], ['#f97316', 3], ['#eab308', 3], ['#22c55e', 4], ['#06b6d4', 8], ['#a855f7', 4], ['#4af2c8', 4], ['#ec4899', 14]] },
+  { t: 'Réseau Cisco', u: 'Cours-Admin-Systeme/Cisco_LAN_Anatomy.html', n: '34 mécanismes', d: 'VLAN, Spanning Tree, HSRP et routage, de la trame à la route.', l: 'net', z: [['#ef4444', 4], ['#f97316', 5], ['#eab308', 4], ['#22c55e', 6], ['#06b6d4', 3], ['#a855f7', 3], ['#4af2c8', 4], ['#ec4899', 5]] },
+  { t: 'Serveur Debian', u: 'Deploiement-Serveur-Debian-Production/Serveur_Debian_Anatomy.html', n: '30 briques', d: 'De GRUB au pare-feu, à SSH et à l’audit.', l: 'sys', z: [['#ef4444', 3], ['#f97316', 3], ['#eab308', 4], ['#22c55e', 3], ['#06b6d4', 4], ['#a855f7', 3], ['#4af2c8', 4], ['#ec4899', 6]] },
+  { t: 'Windows Server', u: 'Deploiement-Infrastructure-Windows-Entreprise-Securise/Windows_Server_Anatomy.html', n: '31 briques', d: 'Deux sites reliés, Active Directory, GPO et PKI.', l: 'sys', z: [['#ef4444', 4], ['#f97316', 4], ['#eab308', 5], ['#22c55e', 3], ['#06b6d4', 3], ['#a855f7', 4], ['#4af2c8', 4], ['#ec4899', 4]] },
+  { t: 'Refonte SI', u: 'REFONTE-ET-SECURISATION-DU-SYSTEME-D-INFORMATION/Refonte_SI_Anatomy.html', n: '30 briques', d: 'Un SI complet, du pare-feu OPNsense à la sauvegarde.', l: 'sec', z: [['#ef4444', 3], ['#f97316', 4], ['#eab308', 6], ['#22c55e', 3], ['#06b6d4', 4], ['#a855f7', 4], ['#4af2c8', 3], ['#ec4899', 3]] },
+  { t: 'Supervision et SOC', u: 'Presentation-Eve-ng-ELK/Supervision_SOC_Anatomy.html', n: '31 briques', d: 'Du laboratoire EVE-NG à la règle d’alerte.', l: 'cld', z: [['#ef4444', 4], ['#f97316', 4], ['#eab308', 5], ['#22c55e', 4], ['#06b6d4', 5], ['#a855f7', 2], ['#4af2c8', 4], ['#ec4899', 3]] },
+  { t: 'Azure et Kubernetes', u: 'Azure-Hybride/Azure_Kubernetes_Anatomy.html', n: '31 briques', d: 'Du lien VPN au cluster AKS.', l: 'cld', z: [['#ef4444', 3], ['#f97316', 3], ['#eab308', 3], ['#22c55e', 3], ['#06b6d4', 4], ['#a855f7', 4], ['#4af2c8', 6], ['#ec4899', 5]] }
+];
+
 var OUTILS = [
   { t: 'NetExpo', u: 'NetExpo/', k: 'Trafic internet', d: '41 protocoles en 8 zones, trames décodées octet par octet, schéma animé d’une requête web et 4 QCM corrigés. Existe aussi en application Android.', c: '#4af2c8', code: '<i>$</i> curl https://example.com\n<i>→</i> DNS · TCP · TLS 1.3 · HTTP/2' },
   { t: 'QCM AIS', u: 'QCM', k: 'Auto-évaluation', d: 'Questionnaires du titre Administrateur d’infrastructures sécurisées, corrigés par compétence avec score.', c: '#eab308', code: '<i>score</i> 34/40  <i>·</i>  CP3 à revoir' },
@@ -345,6 +381,14 @@ function pt(p) { return typeof p === 'string' ? [byId[p].x, byId[p].y] : p; }
   });
 })();
 
+/* anatomy */
+(function () {
+  var g = document.getElementById('anatg');
+  ANATOMY.forEach(function (a) {
+    g.insertAdjacentHTML('beforeend', '<a class="anat" href="' + BASE + a.u + '"><h3>' + esc(a.t) + '</h3><p>' + esc(a.d) + '</p><span class="z">' + a.z.map(function (z) { return '<i style="--c:' + z[0] + ';flex:' + z[1] + '"></i>'; }).join('') + '</span><small>' + esc(a.n) + ' en ' + a.z.length + ' zones</small></a>');
+  });
+})();
+
 /* outils */
 (function () {
   var g = document.getElementById('outilsg');
@@ -357,7 +401,8 @@ function pt(p) { return typeof p === 'string' ? [byId[p].x, byId[p].y] : p; }
 (function () {
   var all = COURS.map(function (c) { return { t: c.t, u: c.u, d: c.d, ty: 'Cours', l: c.l[0] }; })
     .concat(PROJETS.map(function (p) { return { t: p.t, u: p.u, d: p.d + ' ' + p.k.join(' '), ty: 'Projet', l: p.l }; }))
-    .concat(OUTILS.map(function (o) { return { t: o.t, u: o.u, d: o.d, ty: 'Outil', l: 'trv' }; }));
+    .concat(OUTILS.map(function (o) { return { t: o.t, u: o.u, d: o.d, ty: 'Outil', l: 'trv' }; }))
+    .concat(ANATOMY.map(function (a) { return { t: a.t + ' Anatomy', u: a.u, d: a.d, ty: 'Anatomy', l: a.l }; }));
   var LX = Object.assign({ trv: { nom: 'Transversal', c: '#4af2c8' } }, LIGNES);
   var ctrl = document.getElementById('ctrl'), q = document.getElementById('q'), tb = document.getElementById('tb'), cur = 'all';
   var bs = [['all', 'Tout', '#0d0d1e']].concat(Object.keys(LIGNES).map(function (k) { return [k, LIGNES[k].nom, LIGNES[k].c]; }));
@@ -381,6 +426,7 @@ function pt(p) { return typeof p === 'string' ? [byId[p].x, byId[p].y] : p; }
 document.getElementById('nc').textContent = COURS.length;
 document.getElementById('np').textContent = PROJETS.length;
 document.getElementById('nt').textContent = OUTILS.length;
+document.getElementById('na').textContent = ANATOMY.length;
 (function () { var d = new Date(document.lastModified); var m = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre']; document.getElementById('maj').textContent = d.getDate() + ' ' + m[d.getMonth()] + ' ' + d.getFullYear(); })();
 </script>
 </body>

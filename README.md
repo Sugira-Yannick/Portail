@@ -9,6 +9,7 @@ Version en ligne : https://sugira-yannick.github.io/Portail/
 ## Contenu
 
 - **Plan des cours** : les cours rangés par domaine (fondamentaux, système, réseau, sécurité, cloud et supervision, méthodes), sous forme de plan de lignes.
+- **Anatomy** : les neuf explorations interactives, avec leurs zones et un lien direct vers chacune.
 - **Projets** : les dossiers de réalisation, de la refonte d'un SI au déploiement Kubernetes sur Azure.
 - **Outils** : NetExpo, QCM du titre AIS et mémo de commandes.
 - **Index** : recherche et filtre par domaine sur l'ensemble.
